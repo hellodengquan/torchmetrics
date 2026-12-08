@@ -30,8 +30,8 @@ NUM_CLASSES = 5
 EXTRA_DIM = 3
 THRESHOLD = 0.5
 
-MAX_PORT = 8100
-START_PORT = 8088
+START_PORT = int(os.environ.get("MASTER_PORT", "8088"))
+MAX_PORT = START_PORT + 12
 CURRENT_PORT = START_PORT
 USE_PYTEST_POOL = os.getenv("USE_PYTEST_POOL", "0") == "1"
 # Optional test-suite reduction used by CI on pull requests, see `pytest_collection_modifyitems` below
